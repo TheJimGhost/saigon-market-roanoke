@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import { BUSINESS } from "../data/business";
+import { buildStructuredData } from "../data/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Saigon Market — Vietnamese & Pan-Asian Grocery | 2501 Williamson Rd NE, Roanoke, VA",
+  description = "Family-owned Vietnamese and Pan-Asian grocery store at 2501 Williamson Rd NE, Roanoke, VA 24012. Fresh Vietnamese herbs, phở broth essentials, fish sauce, rice noodles, snacks, kimchi, and friendly personal sourcing. Call (540) 562-8550.",
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() ?? "https://saigonmarketroanoke.com").replace(/\/$/, "");
+const pathname = Astro.url.pathname;
+const canonicalUrl = `${siteOrigin}${pathname}`;
+const ogImageUrl = `${siteOrigin}/og-image.jpg`;
+const jsonLd = buildStructuredData(siteOrigin, pathname, title, description);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#1b3440" />
+
+    <!-- Local / GEO Meta Signals -->
+    <meta name="geo.region" content="US-VA" />
+    <meta name="geo.placename" content="Roanoke, Virginia" />
+    <meta name="geo.position" content={`${BUSINESS.lat};${BUSINESS.lng}`} />
+    <meta name="ICBM" content={`${BUSINESS.lat}, ${BUSINESS.lng}`} />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta
+      property="og:image:alt"
+      content="Amber bottles of Vietnamese fish sauce, soy sauce, sesame oil, and chili crisp representing Saigon Market in Roanoke, VA"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Inline SVG Favicon: Deep Indigo & Bamboo Gold Lotus Crest -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b3440'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23c98d32' stroke-width='2'/%3E%3Cpath d='M32 14C27 22 25 30 32 42C39 30 37 22 32 14Z' fill='%23c98d32'/%3E%3Cpath d='M20 26C19 34 23 41 32 45C27 37 25 31 20 26Z' fill='%232e5942' stroke='%23f8f4eb' stroke-width='1.2'/%3E%3Cpath d='M44 26C45 34 41 41 32 45C37 37 39 31 44 26Z' fill='%232e5942' stroke='%23f8f4eb' stroke-width='1.2'/%3E%3Cline x1='22' y1='49' x2='42' y2='49' stroke='%23f8f4eb' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Cormorant Garamond + DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- LocalBusiness / GroceryStore JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initSite } from "../scripts/site";
+      initSite();
+    </script>
+  </body>
+</html>

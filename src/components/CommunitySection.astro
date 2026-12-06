@@ -1,0 +1,55 @@
+---
+import { BUSINESS, COMMUNITY_HIGHLIGHTS } from "../data/business";
+---
+
+<section class="section section-ivory" id="community">
+  <div class="container">
+    <div class="reviews-head-bar reveal">
+      <div>
+        <span class="eyebrow eyebrow-pandan">Roanoke Community Voices</span>
+        <h2 class="section-title">Why Locals Keep Coming Back</h2>
+        <p class="section-intro">
+          From lifelong Vietnamese home cooks to Roanoke neighbors discovering their first bottle of fish
+          sauce, shoppers consistently celebrate our warmth, fresh Friday restocks, and personal care.
+        </p>
+      </div>
+
+      <div class="score-badge" aria-label={`Rated ${BUSINESS.rating} out of 5 across ${BUSINESS.reviewCount}+ local reviews`}>
+        <div class="score-big">{BUSINESS.rating}</div>
+        <div>
+          <div class="score-stars" aria-hidden="true">★★★★★</div>
+          <div class="score-meta">{BUSINESS.reviewCount}+ Roanoke local reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        COMMUNITY_HIGHLIGHTS.map((item) => (
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-badge">{item.badge}</span>
+            </div>
+            <h3 class="review-theme">{item.theme}</h3>
+            <p class="review-quote">{item.quote}</p>
+            <div class="review-footer">
+              <span class="review-author">{item.attribution}</span>
+              <span class="review-meta">{item.meta}</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="reviews-cta-row reveal">
+      <a
+        href={BUSINESS.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-dark btn-lg"
+      >
+        Read Local Reviews on Google Maps →
+      </a>
+    </div>
+  </div>
+</section>

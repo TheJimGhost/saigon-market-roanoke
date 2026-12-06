@@ -1,0 +1,86 @@
+---
+import { BUSINESS, DEPARTMENTS } from "../data/business";
+---
+
+<div class="modal" id="inquiry-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="inquiry-modal-title">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close stock inquiry dialog">
+      &times;
+    </button>
+
+    <div id="inquiry-form-view">
+      <span class="eyebrow eyebrow-gold">{BUSINESS.name} · Williamson Rd</span>
+      <h2 class="modal-title" id="inquiry-modal-title">Check Stock or Request an Item</h2>
+      <p class="modal-sub">
+        Looking for a specific fresh herb, phở cut, sauce brand, or specialty item from our next regional
+        stock trip? Prepare an instant text or call directly to {BUSINESS.phoneDisplay}.
+      </p>
+
+      <form class="inquiry-form" id="inquiry-form" novalidate>
+        <div class="form-row">
+          <label for="inq-dept">Department / Aisle</label>
+          <select id="inq-dept" name="department" required>
+            {
+              DEPARTMENTS.map((dept) => (
+                <option value={dept.inquiryValue}>{dept.name}</option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="inq-item">Ingredient, Herb, or Brand</label>
+          <input
+            type="text"
+            id="inq-item"
+            name="item"
+            placeholder="e.g. Fresh Thai basil, pandan leaves, chả lụa, star anise"
+            required
+          />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="inq-visit">When Are You Visiting?</label>
+            <select id="inq-visit" name="visit">
+              <option value="Today">Today</option>
+              <option value="Friday Afternoon (Restock Day)">Friday Afternoon (Restock)</option>
+              <option value="This Weekend">This Weekend</option>
+              <option value="Next Regional Sourcing Trip">Next Sourcing Trip</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="inq-name">Your Name</label>
+            <input type="text" id="inq-name" name="name" placeholder="e.g. Linh or Jordan" required />
+          </div>
+        </div>
+
+        <p class="form-error" id="inquiry-error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-gold btn-full btn-lg">Prepare Stock Inquiry</button>
+      </form>
+    </div>
+
+    <div id="inquiry-confirm-view" class="inquiry-confirm" hidden>
+      <div class="confirm-badge" aria-hidden="true">✓</div>
+      <h3 class="modal-title">Inquiry Ready to Send</h3>
+      <p class="modal-sub">
+        Send your pre-filled text message directly to {BUSINESS.name}, or call the counter at{" "}
+        {BUSINESS.phoneDisplay} right now.
+      </p>
+      <div class="confirm-summary" id="confirm-summary"></div>
+      <div class="confirm-actions">
+        <a href="#" id="sms-launch-btn" class="btn btn-gold btn-full btn-lg">
+          Text Inquiry to {BUSINESS.phoneDisplay}
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-full">
+          Call {BUSINESS.phoneDisplay} Directly
+        </a>
+        <button type="button" class="btn btn-ghost-light btn-full" id="inquiry-reset-btn">
+          Edit Inquiry Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

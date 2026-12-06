@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import SpecialtiesSection from "../components/SpecialtiesSection.astro";
+import DepartmentsSection from "../components/DepartmentsSection.astro";
+import StorySection from "../components/StorySection.astro";
+import GallerySection from "../components/GallerySection.astro";
+import CommunitySection from "../components/CommunitySection.astro";
+import VisitSection from "../components/VisitSection.astro";
+import Footer from "../components/Footer.astro";
+import InquiryModal from "../components/InquiryModal.astro";
+import Lightbox from "../components/Lightbox.astro";
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <SpecialtiesSection />
+    <DepartmentsSection />
+    <StorySection />
+    <GallerySection />
+    <CommunitySection />
+    <VisitSection />
+  </main>
+  <Footer />
+  <InquiryModal />
+  <Lightbox />
+</BaseLayout>

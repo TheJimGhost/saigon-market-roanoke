@@ -1,0 +1,150 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <Image
+      src={SHOP_IMAGES.heroTable}
+      alt=""
+      widths={[768, 1280, 1600]}
+      sizes="100vw"
+      format="webp"
+      quality={84}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim"></div>
+    <div class="hero-lattice"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-kicker-row">
+        <span class="status-pill js-open-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status-text">Open Mon, Wed–Sun · Fresh Restock Friday</span>
+        </span>
+        <span class="hero-location-tag">{BUSINESS.street} · {BUSINESS.city}, {BUSINESS.state}</span>
+      </div>
+
+      <p class="hero-welcome">Chào Mừng · Family-Owned Vietnamese &amp; Pan-Asian Grocery</p>
+
+      <h1 class="hero-title">
+        Authentic Saigon Flavors.<br />
+        <em>Right on Williamson Road.</em>
+      </h1>
+
+      <p class="hero-lead">
+        Your neighborhood source in Roanoke for fragrant Vietnamese herbs, slow-simmered phở spices,
+        first-press fish sauces, rice noodles, fresh kimchi, and hard-to-find Southeast Asian staples—backed
+        by warm, family-run guidance.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#departments" class="btn btn-gold btn-lg">Explore Market Aisles</a>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-lg">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+          <span>{BUSINESS.phoneDisplay}</span>
+        </a>
+        <button type="button" class="btn btn-ghost-light btn-lg js-open-inquiry">
+          Check Stock / Request Item →
+        </button>
+      </div>
+    </div>
+
+    <aside class="hero-proof-card" aria-label="Saigon Market At a Glance">
+      <div class="proof-crest-row">
+        <div class="proof-crest-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C26 20 24 30 32 44C40 30 38 20 32 10Z" fill="#c98d32" />
+            <path d="M18 25C17 34 22 42 32 47C26 38 24 31 18 25Z" fill="#2e5942" stroke="#f8f4eb" stroke-width="2" />
+            <path d="M46 25C47 34 42 42 32 47C38 38 40 31 46 25Z" fill="#2e5942" stroke="#f8f4eb" stroke-width="2" />
+            <line x1="20" y1="53" x2="44" y2="53" stroke="#f8f4eb" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <p class="proof-crest-title">{BUSINESS.name}</p>
+          <p class="proof-crest-sub">{BUSINESS.corridor}</p>
+        </div>
+      </div>
+
+      <div class="proof-rating">
+        <div class="proof-stars" aria-label={`${BUSINESS.rating} out of 5 stars`}>
+          <span aria-hidden="true">★★★★★</span>
+        </div>
+        <div class="proof-score-row">
+          <strong>{BUSINESS.rating}</strong>
+          <span>Rated across {BUSINESS.reviewCount}+ Roanoke reviews</span>
+        </div>
+      </div>
+
+      <ul class="proof-list">
+        <li>
+          <span class="proof-key">Hours</span>
+          <span class="proof-val">Mon, Wed–Thu, Sat 10–9 · Fri 3–10 · Sun 10–7 (Closed Tue)</span>
+        </li>
+        <li>
+          <span class="proof-key">Restock</span>
+          <span class="proof-val">Friday afternoons bring fresh herbs, produce &amp; chilled arrivals</span>
+        </li>
+        <li>
+          <span class="proof-key">Sourcing</span>
+          <span class="proof-val">Looking for a specialty item? Ask our family about regional trips</span>
+        </li>
+      </ul>
+
+      <a
+        href={BUSINESS.directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="proof-directions-link"
+      >
+        <span>Directions to {BUSINESS.street}</span>
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="7" y1="17" x2="17" y2="7" />
+          <polyline points="7 7 17 7 17 17" />
+        </svg>
+      </a>
+    </aside>
+  </div>
+
+  <div class="hero-ribbon" aria-hidden="true">
+    <div class="container hero-ribbon-inner">
+      <span>FRESH VIETNAMESE HERBS</span>
+      <span class="ribbon-sep">✦</span>
+      <span>PHỞ BROTH ESSENTIALS</span>
+      <span class="ribbon-sep">✦</span>
+      <span>SAUCES, NOODLES &amp; RICE</span>
+      <span class="ribbon-sep">✦</span>
+      <span>CHẢ LỤA &amp; FRESH KIMCHI</span>
+      <span class="ribbon-sep">✦</span>
+      <span>FAMILY-OWNED IN ROANOKE</span>
+    </div>
+  </div>
+</section>

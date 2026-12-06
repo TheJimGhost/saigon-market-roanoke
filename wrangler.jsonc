@@ -1,0 +1,6 @@
+{
+  "name": "saigon-market-roanoke",
+  "compatibility_date": "2026-12-06",
+  "assets": { "directory": "./dist" },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

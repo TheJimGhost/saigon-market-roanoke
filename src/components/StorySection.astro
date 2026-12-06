@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+import { MARKET_PROMISES, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-pandan" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-media-stack reveal">
+        <figure class="story-photo-main">
+          <Image
+            src={SHOP_IMAGES.phoBowl}
+            alt="Homemade Vietnamese beef pho finished with crisp sprouts and fresh herbs"
+            widths={[480, 900]}
+            sizes="(max-width: 920px) 100vw, 48vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption class="story-photo-caption">
+            From fragrant star anise and cinnamon to fresh herbs and bánh phở — build your favorite dishes at home.
+          </figcaption>
+        </figure>
+
+        <figure class="story-photo-sub">
+          <Image
+            src={SHOP_IMAGES.thaiBasil}
+            alt="Fresh purple-stemmed Thai sweet basil leaves"
+            widths={[320, 540]}
+            sizes="(max-width: 920px) 50vw, 24vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+          />
+        </figure>
+
+        <figure class="story-photo-sub">
+          <Image
+            src={SHOP_IMAGES.saigonSpices}
+            alt="Whole cassia bark, black cardamom, and star anise spice bins"
+            widths={[320, 540]}
+            sizes="(max-width: 920px) 50vw, 24vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
+      <div class="story-copy reveal">
+        <span class="eyebrow eyebrow-gold">Family-Owned · Helpful Staff</span>
+        <h2 class="section-title section-title-light">
+          A Cozy Neighborhood Market That Cooks Like Family
+        </h2>
+        <p class="story-lead">
+          Tucked along Roanoke’s vibrant Williamson Road international corridor, Saigon Market is built on
+          something big-box chains can’t replicate: genuine care for what ends up on your family’s table.
+          Not sure which bottle of nước mắm suits dipping versus simmering, or how much rock sugar balances
+          your broth? Just ask—we’re always happy to walk the aisles with you.
+        </p>
+
+        <div class="promises-grid">
+          {
+            MARKET_PROMISES.map((item) => (
+              <div class="promise-item">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <button type="button" class="btn btn-gold btn-lg js-open-inquiry">
+          Ask About Sourcing an Ingredient
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand-mark" aria-label={`${BUSINESS.name} — Home`}>
+      <span class="brand-emblem" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 10C26 20 24 30 32 44C40 30 38 20 32 10Z" fill="#c98d32" />
+          <path d="M18 25C17 34 22 42 32 47C26 38 24 31 18 25Z" fill="#2e5942" stroke="#f8f4eb" stroke-width="2" />
+          <path d="M46 25C47 34 42 42 32 47C38 38 40 31 46 25Z" fill="#2e5942" stroke="#f8f4eb" stroke-width="2" />
+          <line x1="20" y1="53" x2="44" y2="53" stroke="#f8f4eb" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">{BUSINESS.name}</span>
+        <span class="brand-sub">Vietnamese &amp; Asian Grocery · Roanoke</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#specialties">Specialties</a>
+      <a href="#departments">Aisles</a>
+      <a href="#story">Our Story</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#community">Community</a>
+      <a href="#visit">Hours &amp; Visit</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href={BUSINESS.phoneHref} class="header-phone">{BUSINESS.phoneDisplay}</a>
+      <button type="button" class="btn btn-gold btn-sm js-open-inquiry">Ask About an Item</button>
+    </div>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      id="nav-toggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-head">
+      <span class="brand-name">{BUSINESS.name}</span>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close navigation menu">
+        &times;
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Mobile Navigation Links">
+      <a href="#specialties" data-close-drawer>Specialties</a>
+      <a href="#departments" data-close-drawer>Market Aisles</a>
+      <a href="#story" data-close-drawer>Our Story</a>
+      <a href="#gallery" data-close-drawer>Culinary Gallery</a>
+      <a href="#community" data-close-drawer>Community Voices</a>
+      <a href="#visit" data-close-drawer>Hours &amp; Directions</a>
+    </nav>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-gold btn-full js-open-inquiry" data-close-drawer>
+        Ask About an Item
+      </button>
+      <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-full">
+        Call {BUSINESS.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand-mark">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10C26 20 24 30 32 44C40 30 38 20 32 10Z" fill="#c98d32" />
+              <path d="M18 25C17 34 22 42 32 47C26 38 24 31 18 25Z" fill="#2e5942" stroke="#f8f4eb" stroke-width="2" />
+              <path d="M46 25C47 34 42 42 32 47C38 38 40 31 46 25Z" fill="#2e5942" stroke="#f8f4eb" stroke-width="2" />
+              <line x1="20" y1="53" x2="44" y2="53" stroke="#f8f4eb" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">{BUSINESS.name}</span>
+            <span class="brand-sub">{BUSINESS.tagline}</span>
+          </span>
+        </a>
+        <p class="footer-tagline">
+          Serving Roanoke, Virginia with authentic Vietnamese herbs, phở broth essentials, Pan-Asian sauces,
+          rice, noodles, chilled delicacies, and warm family service on Williamson Road.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore the Market</h3>
+        <ul class="footer-links">
+          <li><a href="#specialties">Fresh Herbs &amp; Specialties</a></li>
+          <li><a href="#departments">Shop by Aisle</a></li>
+          <li><a href="#story">Family Story &amp; Sourcing</a></li>
+          <li><a href="#gallery">Culinary Gallery</a></li>
+          <li><a href="#community">Community Voices</a></li>
+          <li><a href="#visit">Hours &amp; Map</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Visit &amp; Contact</h3>
+        <ul class="footer-links">
+          <li>{BUSINESS.street}</li>
+          <li>{BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}</li>
+          <li><a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a></li>
+          <li>
+            <a href={BUSINESS.directionsUrl} target="_blank" rel="noopener noreferrer">
+              Google Maps Directions →
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="copyright-year">2026</span> {BUSINESS.name} · Roanoke, VA</span>
+      <span>2501 Williamson Rd NE · Closed Tuesdays · Fresh Restock Fridays</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-sticky-bar" role="region" aria-label="Quick Contact Actions">
+  <a href={BUSINESS.phoneHref} class="btn btn-outline-light btn-sm">Call</a>
+  <a
+    href={BUSINESS.directionsUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-pandan btn-sm"
+  >
+    Directions
+  </a>
+  <button type="button" class="btn btn-gold btn-sm js-open-inquiry">Ask Stock</button>
+</div>

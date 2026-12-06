@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { SPECIALTY_PILLARS } from "../data/business";
+---
+
+<section class="section section-ivory" id="specialties">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow-pandan">Heart of the Market</span>
+      <h2 class="section-title">Everything a Real Vietnamese &amp; Asian Kitchen Calls For</h2>
+      <p class="section-intro">
+        You shouldn’t have to drive two hours to stock an authentic pantry. Our compact Williamson Road
+        aisles are carefully curated around the fresh herbs, whole spices, sauces, and noodles Roanoke
+        home cooks reach for every week.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      {
+        SPECIALTY_PILLARS.map((pillar) => (
+          <article class="pillar-card reveal">
+            <div class="pillar-media">
+              <Image
+                src={pillar.image}
+                alt={pillar.alt}
+                widths={[360, 620]}
+                sizes="(max-width: 680px) 100vw, (max-width: 1120px) 50vw, 25vw"
+                format="webp"
+                quality={82}
+                loading="lazy"
+              />
+              <span class="pillar-num">{pillar.index}</span>
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-kicker">{pillar.kicker}</span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

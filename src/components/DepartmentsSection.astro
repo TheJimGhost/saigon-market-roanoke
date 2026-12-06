@@ -1,0 +1,95 @@
+---
+import { BUSINESS, DEPARTMENTS } from "../data/business";
+---
+
+<section class="section section-linen" id="departments">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-gold-dark">Shop by Department</span>
+        <h2 class="section-title">Explore Our Aisles</h2>
+        <p class="section-intro">
+          Browse our six core departments below. Need help locating a specific brand, cut, or seasonal
+          herb before you make the drive? Give us a quick call or send an inquiry.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter Market Departments">
+        <button
+          type="button"
+          class="filter-pill is-active"
+          data-dept-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          All Aisles
+        </button>
+        <button type="button" class="filter-pill" data-dept-filter="produce" role="tab" aria-selected="false">
+          Herbs &amp; Produce
+        </button>
+        <button type="button" class="filter-pill" data-dept-filter="pho" role="tab" aria-selected="false">
+          Phở &amp; Broth
+        </button>
+        <button type="button" class="filter-pill" data-dept-filter="sauces" role="tab" aria-selected="false">
+          Sauces &amp; Pantry
+        </button>
+        <button type="button" class="filter-pill" data-dept-filter="noodles" role="tab" aria-selected="false">
+          Noodles &amp; Rice
+        </button>
+        <button type="button" class="filter-pill" data-dept-filter="chilled" role="tab" aria-selected="false">
+          Chilled &amp; Frozen
+        </button>
+        <button type="button" class="filter-pill" data-dept-filter="snacks" role="tab" aria-selected="false">
+          Snacks &amp; Coffee
+        </button>
+      </div>
+    </div>
+
+    <div class="departments-grid" id="departments-grid">
+      {
+        DEPARTMENTS.map((dept) => (
+          <article class="dept-card reveal" data-category={dept.categories}>
+            <div class="dept-top">
+              <span class={`dept-tag ${dept.highlight ? "dept-tag-highlight" : ""}`}>{dept.tag}</span>
+              <span class="dept-vn">{dept.vietnameseName}</span>
+            </div>
+
+            <h3>{dept.name}</h3>
+            <p class="dept-desc">{dept.desc}</p>
+
+            <ul class="dept-staples" aria-label={`${dept.name} staples`}>
+              {dept.staples.map((staple) => (
+                <li>{staple}</li>
+              ))}
+            </ul>
+
+            <div class="dept-footer">
+              <button
+                type="button"
+                class="dept-action-link js-open-inquiry"
+                data-dept={dept.inquiryValue}
+              >
+                <span>Check stock in this aisle</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="restock-banner reveal">
+      <div>
+        <h3>Cooking Phở or Hosting Dinner This Weekend?</h3>
+        <p>
+          Friday afternoons (open 3:00 PM – 10:00 PM) are a favorite time among Roanoke locals for fresh
+          herb bundles, Asian greens, and specialty arrivals. Call ahead anytime to check what just landed.
+        </p>
+      </div>
+      <div class="restock-banner-actions">
+        <button type="button" class="btn btn-gold js-open-inquiry">Request a Specialty Item</button>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light">Call {BUSINESS.phoneDisplay}</a>
+      </div>
+    </div>
+  </div>
+</section>

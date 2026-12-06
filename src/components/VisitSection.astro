@@ -1,0 +1,117 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, HOURS_ROWS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-indigo-deep" id="visit">
+  <div class="container">
+    <div class="visit-grid">
+      <div class="visit-info reveal">
+        <span class="eyebrow eyebrow-gold">Location &amp; Live Hours</span>
+        <h2 class="section-title section-title-light">Visit Saigon Market on Williamson Road</h2>
+
+        <div class="visit-details">
+          <div class="visit-block">
+            <h3>Address</h3>
+            <p class="visit-address">
+              {BUSINESS.name}<br />
+              {BUSINESS.street}<br />
+              {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+            </p>
+            <p class="visit-sub-note">
+              Right on Roanoke’s {BUSINESS.corridor} with convenient front pull-in parking.
+            </p>
+          </div>
+
+          <div class="visit-block">
+            <h3>Phone &amp; Stock Inquiries</h3>
+            <p class="visit-phone">
+              <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+            </p>
+            <p class="visit-sub-note">
+              Call ahead to confirm fresh herb arrivals, holiday hours, or specialty item availability.
+            </p>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-card-head">
+            <h3>Hours of Operation</h3>
+            <span class="status-pill status-pill-sm js-open-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="js-status-text">Checking Roanoke Time…</span>
+            </span>
+          </div>
+
+          <dl class="hours-list" id="hours-list">
+            {
+              HOURS_ROWS.map((row) => (
+                <div
+                  class={`hours-row ${row.closed ? "is-closed-day" : ""}`}
+                  data-day={row.dayIndex}
+                >
+                  <dt>
+                    <span>{row.label}</span>
+                    {row.note && <span class="hours-badge">{row.note}</span>}
+                  </dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <p class="hours-disclaimer">
+            Live status shown in Eastern Time (Roanoke, VA). Independent market hours can occasionally shift
+            around holidays or regional restock trips—call {BUSINESS.phoneDisplay} to confirm before a long drive.
+          </p>
+        </div>
+
+        <div class="visit-cta-row">
+          <a
+            href={BUSINESS.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold"
+          >
+            Get Directions
+          </a>
+          <button type="button" class="btn btn-outline-light js-open-inquiry">
+            Check Stock / Request Item
+          </button>
+        </div>
+      </div>
+
+      <div class="visit-map-col reveal">
+        <div class="map-frame">
+          <iframe
+            title={`Saigon Market location map at ${BUSINESS.fullAddress}`}
+            src={BUSINESS.osmEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+
+        <div class="map-footer-card">
+          <Image
+            src={SHOP_IMAGES.phoSpices}
+            alt="Star anise and cassia cinnamon bark — Saigon Market pantry essentials"
+            widths={[144, 240]}
+            sizes="72px"
+            format="webp"
+            quality={82}
+            class="map-thumb"
+            loading="lazy"
+          />
+          <div>
+            <strong>Easy Stop in Northeast Roanoke</strong>
+            <p>
+              Located at {BUSINESS.street}, just minutes off I-581 and Downtown Roanoke along Williamson
+              Road’s international dining and market strip.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
